@@ -178,7 +178,7 @@ input[type=checkbox]{accent-color:var(--ink);width:16px;height:16px}
       <div class="row"><label>&nbsp;&nbsp;&#8627; Début / durée (s)</label>
         <div class="ctl two" style="display:grid"><div><input type="number" id="bPillstart" min="0" step="0.1" value="0"></div><div><input type="number" id="bPilldur" min="0" step="0.1" value="0"></div></div></div>
       <div class="row"><label for="bPillText">Texte de la pastille</label>
-        <div class="ctl"><input type="text" id="bPillText" value="Live chaque matin 8h30 – 10h30"></div></div>
+        <div class="ctl"><input type="text" id="bPillText" value="Live chaque matin"></div></div>
       <div class="row"><label for="bTag">Slogan</label>
         <div class="ctl"><input type="checkbox" id="bTag"><select id="bTagPos" style="flex:1"><option value="tl">Haut gauche</option><option value="tc">Haut centre</option><option value="tr">Haut droite</option><option value="bl" selected>Bas gauche</option><option value="bc">Bas centre</option><option value="br">Bas droite</option></select></div></div>
       <div class="row"><label>&nbsp;&nbsp;&#8627; Début / durée (s)</label>
@@ -275,7 +275,7 @@ function saveS(){ try { localStorage.setItem('reelmaker.v1', JSON.stringify(Obje
 function loadS(){
   try {
     const d = JSON.parse(localStorage.getItem('reelmaker.v1') || 'null'); if (!d) return;
-    for (const id of IDS){ if (!(id in d)) continue; const el = $(id); if (el.type==='checkbox') el.checked = !!d[id]; else el.value = d[id]; }
+    for (const id of IDS){ if (!(id in d)) continue; if (id === 'bPillText' && d[id] === 'Live chaque matin 8h30 – 10h30') continue; const el = $(id); if (el.type==='checkbox') el.checked = !!d[id]; else el.value = d[id]; }
   } catch(e){}
 }
 loadS();
