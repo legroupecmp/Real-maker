@@ -9,59 +9,59 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2ede4;--panel:#faf7f1;--panel2:#ffffff;--line:#e0d8cc;
-  --ink:#1e3a2f;--txt:#3f4a45;--mut:#7d8680;
-  --green:#4a7c5e;--gold:#b8965a;--pill:#efd6cb;--coral:#e0664d;
-  --ok:#4a7c5e;--err:#c0452f;
+  --bg:#F5F7FB;--panel:#FFFFFF;--panel2:#F5F7FB;--soft:#E8ECF5;--line:#DDE3EE;--silver:#AEB7C6;
+  --navy:#0A1020;--navy2:#141C36;--ink:#0A1020;
+  --txt:#0F1626;--mut:#4B566B;
+  --acc:#2457F5;--acc-light:#7FA2FF;--cmp:#284F95;--err:#C4553D;--ok:#2457F5;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 var(--sans)}
 header{padding:18px 32px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header h1{font:500 27px/1 var(--serif);margin:0;color:var(--ink);letter-spacing:.2px}
-header h1 em{font-style:normal;color:var(--gold)}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--pill);color:var(--coral);border:1px solid #e8bfae;
+header h1{font:500 27px/1 var(--serif);margin:0;color:var(--navy);letter-spacing:.2px}
+header h1 em{font-style:italic;color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--acc);border:1px solid var(--line);
   border-radius:999px;padding:6px 14px;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase}
-.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .app{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:32px;padding:32px;max-width:1200px;margin:0 auto}
 @media(max-width:820px){.app{grid-template-columns:1fr;padding:16px}}
 .stage{position:sticky;top:16px;align-self:start}
-.screen{position:relative;background:#000;border-radius:4px;overflow:hidden;border:1px solid var(--line);aspect-ratio:9/16;width:100%;box-shadow:0 12px 30px rgba(30,58,47,.12)}
+.screen{position:relative;background:#000;border-radius:4px;overflow:hidden;border:1px solid var(--line);aspect-ratio:9/16;width:100%;box-shadow:0 12px 30px rgba(10,16,32,.12)}
 canvas{display:block;width:100%;height:100%}
 .drop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;
-  background:rgba(30,58,47,.96);color:var(--bg);cursor:pointer;border:1px dashed var(--gold);border-radius:2px;margin:12px;transition:.15s}
-.drop.over{background:#2a4d3f;border-style:solid}
+  background:rgba(10,16,32,.97);color:var(--bg);cursor:pointer;border:1px dashed var(--acc-light);border-radius:2px;margin:12px;transition:.15s}
+.drop.over{background:var(--navy2);border-style:solid}
 .drop b{font:500 28px/1.15 var(--serif)}
-.drop small{color:#cfc6b4;font-size:13px}
+.drop small{color:var(--silver);font-size:13px}
 .drop.hidden{display:none}
 .transport{display:flex;gap:12px;align-items:center;margin-top:14px}
 .transport input[type=range]{flex:1}
 .time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:12px;min-width:92px;text-align:right}
-button{font:500 14px var(--sans);letter-spacing:.3px;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:2px;padding:9px 16px;cursor:pointer;transition:.15s}
-button:hover{background:rgba(30,58,47,.07)}
-button.primary{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600;padding:14px 22px}
-button.primary:hover{background:#2a4d3f}
+button{font:500 14px var(--sans);letter-spacing:.3px;color:var(--navy);background:transparent;border:1px solid var(--navy);border-radius:2px;padding:9px 16px;cursor:pointer;transition:.15s}
+button:hover{background:rgba(10,16,32,.06)}
+button.primary{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:600;padding:14px 22px}
+button.primary:hover{background:var(--navy2)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:20px}
-.card h2{font:500 11px var(--sans);text-transform:uppercase;letter-spacing:1.8px;color:var(--gold);margin:0 0 14px}
+.card h2{font:500 11px var(--sans);text-transform:uppercase;letter-spacing:1.8px;color:var(--acc);margin:0 0 14px}
 .row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;margin:10px 0}
-.row label{color:var(--txt);font-size:13px}
+.row label{color:var(--mut);font-size:13px}
 .row .ctl{display:flex;align-items:center;gap:10px;min-width:0}
 .row .ctl output{min-width:48px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums;font-size:12px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
-input[type=range]{width:100%;accent-color:var(--ink)}
-input[type=text],input[type=number],textarea,select{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:9px 11px;font:inherit}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=text],input[type=number],textarea,select{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:2px;padding:9px 11px;font:inherit}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)}
 textarea{resize:vertical;min-height:62px}
 input[type=color]{width:42px;height:34px;border:1px solid var(--line);border-radius:2px;background:var(--panel2);padding:2px;cursor:pointer}
-input[type=checkbox]{accent-color:var(--ink);width:16px;height:16px}
+input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .export{display:flex;flex-direction:column;gap:12px}
-.bar{height:6px;background:var(--line);border-radius:0;overflow:hidden;display:none}
-.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .1s}
+.bar{height:6px;background:var(--soft);border-radius:0;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .1s}
 .msg{color:var(--mut);font-size:13px;min-height:18px}
-.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.msg.err{color:var(--err)}.msg.ok{color:var(--acc)}
 .result{display:none;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .result video{width:160px;border-radius:2px;border:1px solid var(--line);background:#000}
 .result a{display:inline-block;text-decoration:none}
@@ -112,7 +112,7 @@ input[type=checkbox]{accent-color:var(--ink);width:16px;height:16px}
         <div class="ctl"><input type="range" id="size" min="30" max="150" step="1" value="72"><output></output></div></div>
       <div class="row"><label>Couleurs</label>
         <div class="ctl">
-          <input type="color" id="color" value="#111111" title="Texte">
+          <input type="color" id="color" value="#0A1020" title="Texte">
           <span style="color:var(--mut);font-size:12px">texte</span>
           <input type="color" id="strokeColor" value="#ffffff" title="Contour">
           <span style="color:var(--mut);font-size:12px">contour</span>
@@ -383,7 +383,7 @@ function setLS(px){ if (hasLS) ctx.letterSpacing = px + 'px'; }
 
 function brandItems(){
   const k = S.brandSize / 100, dark = S.brandTheme === 'dark';
-  const ink = dark ? '#1e3a2f' : '#f2ede4', gold = dark ? '#b8965a' : '#d6b87f';
+  const ink = dark ? '#0A1020' : '#F5F7FB', accent = dark ? '#2457F5' : '#7FA2FF', cmpBlue = dark ? '#284F95' : '#7FA2FF';
   const items = [];
   ctx.save(); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
 
@@ -405,7 +405,7 @@ function brandItems(){
     const wa = ctx.measureText(a).width, wb = ctx.measureText(b).width, h = fs * 1.15;
     items.push({ slot: S.bCMPpos, st: S.bCMPstart, du: S.bCMPdur, w: wa + wb, h, draw: () => {
       ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = `500 ${fs}px ${SERIF}`; setLS(0);
-      ctx.fillStyle = ink; ctx.fillText(a, 0, h / 2); ctx.fillStyle = gold; ctx.fillText(b, wa, h / 2);
+      ctx.fillStyle = ink; ctx.fillText(a, 0, h / 2); ctx.fillStyle = cmpBlue; ctx.fillText(b, wa, h / 2);
     }});
   }
   const pillTxt = (S.bPillText || '').trim().toUpperCase();
@@ -415,9 +415,9 @@ function brandItems(){
     const tw = ctx.measureText(pillTxt).width, px = fs * 0.85, py = fs * 0.62, dot = fs * 0.22, gap = fs * 0.55;
     const w = px + dot * 2 + gap + tw + px, h = fs + py * 2;
     items.push({ slot: S.bPillPos, st: S.bPillstart, du: S.bPilldur, w, h, draw: () => {
-      rr(ctx, 0, 0, w, h, h / 2); ctx.fillStyle = '#f3d9cd'; ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = '#e8bfae'; ctx.stroke();
-      ctx.fillStyle = '#e0664d'; ctx.beginPath(); ctx.arc(px + dot, h / 2, dot, 0, Math.PI * 2); ctx.fill();
+      rr(ctx, 0, 0, w, h, h / 2); ctx.fillStyle = '#E8ECF5'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#AEB7C6'; ctx.stroke();
+      ctx.fillStyle = '#2457F5'; ctx.beginPath(); ctx.arc(px + dot, h / 2, dot, 0, Math.PI * 2); ctx.fill();
       ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = `500 ${fs}px ${SANS}`; setLS(ls);
       ctx.fillText(pillTxt, px + dot * 2 + gap, h / 2 + fs * 0.04);
     }});
@@ -429,7 +429,7 @@ function brandItems(){
     const w = ctx.measureText(tagTxt).width, h = fs * 1.2 + 16 * k;
     items.push({ slot: S.bTagPos, st: S.bTagstart, du: S.bTagdur, w, h, draw: () => {
       ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = `500 ${fs}px ${SANS}`; setLS(ls);
-      ctx.fillStyle = gold; ctx.fillText(tagTxt, 0, fs * 0.6);
+      ctx.fillStyle = accent; ctx.fillText(tagTxt, 0, fs * 0.6);
       ctx.fillRect(0, h - 2 * k, w, 2 * k);
     }});
   }
@@ -503,7 +503,7 @@ function draw(src, vw, vh, t){
   drawTitle(t);
   if (S.progress && b > a){
     ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(0, H - 12, W, 12);
-    ctx.fillStyle = '#b8965a'; ctx.fillRect(0, H - 12, W * Math.max(0, Math.min(1, t / (b - a))), 12);
+    ctx.fillStyle = '#2457F5'; ctx.fillRect(0, H - 12, W * Math.max(0, Math.min(1, t / (b - a))), 12);
   }
 }
 
